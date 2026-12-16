@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>群发短信审批详情</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #d9dde3;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #1f2329;
+    }
+    .phone {
+      width: min(390px, 100%);
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #f5f6f8;
+    }
+    .status-bar, .nav {
+      display: flex;
+      align-items: center;
+      background: #2f7cf6;
+      color: #fff;
+    }
+    .status-bar {
+      justify-content: space-between;
+      height: 28px;
+      padding: 0 14px;
+      font-size: 12px;
+    }
+    .nav {
+      position: relative;
+      justify-content: center;
+      height: 44px;
+      font-size: 17px;
+      font-weight: 500;
+    }
+    .back {
+      position: absolute;
+      left: 12px;
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      text-decoration: none;
+    }
+    .page { padding: 14px 12px 28px; }
+    .summary {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .summary h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .badge {
+      flex: none;
+      padding: 2px 8px;
+      border: 1px solid #52c41a;
+      border-radius: 4px;
+      color: #52c41a;
+      font-size: 12px;
+      line-height: 20px;
+      background: #fff;
+    }
+    .sub {
+      margin: 0 0 12px;
+      color: #8c8c8c;
+      font-size: 13px;
+    }
+    .card {
+      margin-bottom: 12px;
+      padding: 14px 14px 6px;
+      border-radius: 12px;
+      background: #fff;
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .field {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 12px;
+      padding: 11px 0;
+    }
+    .field dt {
+      margin: 0;
+      color: #8c8c8c;
+      font-size: 14px;
+      font-weight: 400;
+    }
+    .field dd {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: right;
+      word-break: break-all;
+    }
+    .node {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      column-gap: 8px;
+    }
+    .rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 12px;
+      line-height: 1;
+    }
+    .mark.ok { background: #52c41a; }
+    .mark.wait { background: #fff; color: #fa8c16; border: 2px solid #fa8c16; font-size: 0; }
+    .stem {
+      width: 2px;
+      flex: 1;
+      min-height: 16px;
+      margin: 2px 0;
+      background: #b7eb8f;
+    }
+    .node-body { padding-bottom: 12px; }
+    .node-title {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .tag {
+      padding: 0 6px;
+      border-radius: 4px;
+      background: #e6f4ff;
+      color: #1677ff;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 18px;
+    }
+    .person {
+      margin-top: 4px;
+      color: #595959;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .meta {
+      margin-top: 4px;
+      color: #8c8c8c;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="status-bar"><span>11:19</span><span>5G</span></div>
+    <div class="nav"><a class="back" href="sms-approval.html" aria-label="返回">‹</a>审批详情</div>
+    <main class="page">
+      <div class="summary">
+        <h1>广州换电提醒</h1>
+        <span class="badge">审批通过</span>
+      </div>
+      <p class="sub">编号：6</p>
+
+      <section class="card">
+        <h2>业务信息</h2>
+        <dl>
+          <div class="field"><dt>任务名称</dt><dd>广州换电提醒</dd></div>
+          <div class="field"><dt>城市</dt><dd>广州</dd></div>
+          <div class="field"><dt>人群</dt><dd>全部</dd></div>
+          <div class="field"><dt>短信内容</dt><dd>【威可迪】尊敬的用户，您所在城市部分换电站点将于今晚检修，请提前规划行程。</dd></div>
+          <div class="field"><dt>提交人</dt><dd>余辉</dd></div>
+          <div class="field"><dt>提交时间</dt><dd>2026-11-17 15:23:19</dd></div>
+        </dl>
+      </section>
+
+      <section class="card">
+        <h2>审批流程</h2>
+        <div class="node">
+          <div class="rail"><span class="mark ok">✓</span><span class="stem"></span></div>
+          <div class="node-body">
+            <div class="node-title">开始</div>
+            <div class="person">余辉</div>
+            <div class="meta">提交时间：2026-11-17 15:23:19</div>
+          </div>
+        </div>
+        <div class="node">
+          <div class="rail"><span class="mark ok">✓</span><span class="stem"></span></div>
+          <div class="node-body">
+            <div class="node-title">城市经理<span class="tag">或签</span></div>
+            <div class="person">杨欧</div>
+            <div class="meta">指定岗位：城市经理</div>
+          </div>
+        </div>
+        <div class="node">
+          <div class="rail"><span class="mark ok">✓</span></div>
+          <div class="node-body">
+            <div class="node-title">抄送人</div>
+            <div class="person">周姿利<br />戴芳<br />陈晶晶<br />邱品玉<br />冯小明</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

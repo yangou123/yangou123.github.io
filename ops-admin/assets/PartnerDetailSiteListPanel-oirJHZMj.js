@@ -1,0 +1,1 @@
+import{t}from"./detail-DmTFg-nn.js";export{t as default};

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>群发短信审批信息</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f2f3f5;
+      color: #1f2329;
+    }
+    .stage {
+      min-height: 100vh;
+      padding: 28px;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        #e8eaed;
+    }
+    .sheet {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      filter: blur(0);
+    }
+    .sheet-row {
+      display: grid;
+      grid-template-columns: 1.4fr 80px 90px 120px;
+      gap: 12px;
+      padding: 14px 8px;
+      color: #8c8c8c;
+      font-size: 13px;
+    }
+    .mask {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.45);
+    }
+    .mask[hidden] { display: none; }
+    .dialog {
+      width: min(480px, 100%);
+      padding: 20px 24px 12px;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .head h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .close {
+      border: 0;
+      background: transparent;
+      color: #8c8c8c;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 24px;
+      padding: 14px 0;
+    }
+    .row dt {
+      margin: 0;
+      color: #8c8c8c;
+      font-size: 14px;
+      font-weight: 400;
+    }
+    .row dd {
+      margin: 0;
+      color: #1f2329;
+      font-size: 14px;
+      line-height: 1.6;
+      text-align: right;
+      word-break: break-all;
+    }
+    .reopen {
+      display: block;
+      margin: 80px auto 0;
+      padding: 8px 16px;
+      border: 1px solid #1677ff;
+      border-radius: 6px;
+      background: #1677ff;
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="sheet" aria-hidden="true">
+      <div class="sheet-row"><span>任务名称</span><span>城市</span><span>状态</span><span>操作</span></div>
+      <div class="sheet-row"><span>广州换电提醒</span><span>广州</span><span>待审核</span><span>查看审批流</span></div>
+      <div class="sheet-row"><span>深圳新用户优惠</span><span>深圳</span><span>已通过</span><span>发送</span></div>
+      <div class="sheet-row"><span>佛山召回短信</span><span>佛山</span><span>已驳回</span><span>编辑</span></div>
+    </div>
+    <button id="reopen" class="reopen" type="button" hidden>打开审批信息</button>
+  </div>
+  <div id="mask" class="mask">
+    <section class="dialog" role="dialog" aria-labelledby="approval-title">
+      <div class="head">
+        <h1 id="approval-title">审批信息</h1>
+        <button id="close" class="close" type="button">关闭</button>
+      </div>
+      <dl>
+        <div class="row"><dt>任务名称</dt><dd>广州换电提醒</dd></div>
+        <div class="row"><dt>城市</dt><dd>广州</dd></div>
+        <div class="row"><dt>人群</dt><dd>全部</dd></div>
+        <div class="row"><dt>短信内容</dt><dd>【威可迪】尊敬的用户，您所在城市部分换电站点将于今晚检修，请提前规划行程。</dd></div>
+        <div class="row"><dt>提交人</dt><dd>余辉</dd></div>
+        <div class="row"><dt>提交时间</dt><dd>2026-11-17 15:23:19</dd></div>
+      </dl>
+    </section>
+  </div>
+  <script>
+    var mask = document.getElementById('mask')
+    var reopen = document.getElementById('reopen')
+    document.getElementById('close').addEventListener('click', function () {
+      mask.hidden = true
+      reopen.hidden = false
+    })
+    reopen.addEventListener('click', function () {
+      mask.hidden = false
+      reopen.hidden = true
+    })
+  </script>
+</body>
+</html>

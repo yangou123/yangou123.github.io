@@ -1,0 +1,1 @@
+var n="9999-12-31";function r(r){return r===n}function t(n,t){return n?r(t)?`${n} 至 长期`:t?`${n} 至 ${t}`:n:""}export{t as n,r,n as t};

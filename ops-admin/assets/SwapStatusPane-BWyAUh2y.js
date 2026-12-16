@@ -1,0 +1,1 @@
+import{t}from"./detail-Dz9uOFss.js";export{t as default};

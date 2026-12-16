@@ -1,0 +1,1 @@
+var o=["pdf","doc","docx","xls","xlsx","png","jpg","jpeg","zip"],n=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.zip";function p(o,n){return((null==n?void 0:n.optional)?`选填，最多 ${o} 个`:`最多 ${o} 个`)+"，单文件 ≤50MB；图片 JPG、PNG；文档 PDF、Word、Excel、ZIP"}function x(n){return o.includes(n.toLowerCase())}export{x as n,p as r,n as t};
