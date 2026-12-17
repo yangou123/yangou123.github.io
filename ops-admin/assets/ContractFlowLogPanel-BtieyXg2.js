@@ -1,1 +1,0 @@
-import{i as a}from"./detail-iJpDZlEy.js";export{a as default};

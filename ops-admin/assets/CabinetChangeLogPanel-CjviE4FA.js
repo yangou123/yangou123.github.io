@@ -1,0 +1,1 @@
+import{o as a}from"./detail-DudvWjmC.js";export{a as default};

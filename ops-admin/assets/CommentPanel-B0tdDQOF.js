@@ -1,1 +1,0 @@
-import{t}from"./detail-Cwls_f2E.js";export{t as default};
