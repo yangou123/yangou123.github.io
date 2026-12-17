@@ -1,0 +1,1 @@
+import{r as a}from"./detail-C5fm5aWi.js";export{a as default};

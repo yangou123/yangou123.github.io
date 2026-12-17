@@ -1,1 +1,0 @@
-import{t}from"./detail-Bo2Qo19v.js";export{t as default};
