@@ -1,0 +1,1 @@
+import{t}from"./list-2ffD0Mn8.js";export{t as default};

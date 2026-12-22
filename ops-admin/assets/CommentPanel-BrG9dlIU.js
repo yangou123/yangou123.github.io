@@ -1,1 +1,0 @@
-import{t}from"./detail-DVxPjRb9.js";export{t as default};

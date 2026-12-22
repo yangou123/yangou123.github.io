@@ -1,1 +1,0 @@
-import{r as a}from"./detail-Cf3acDNa.js";export{a as default};

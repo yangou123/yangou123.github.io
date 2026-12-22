@@ -1,1 +1,0 @@
-import{b as e,w as s,i as a,o as t,d as o,f as r}from"./index-uwDxgieb.js";import{_ as p}from"./_plugin-vue_export-helper.BCo6x5W8.js";const d=p({},[["render",function(p,d){const f=a;return t(),e(f,{class:"page"},{default:s(()=>[o(f,{class:"empty"},{default:s(()=>[r("该账号暂无渠道活动")]),_:1})]),_:1})}],["__scopeId","data-v-f4395e2e"]]);export{d as default};
