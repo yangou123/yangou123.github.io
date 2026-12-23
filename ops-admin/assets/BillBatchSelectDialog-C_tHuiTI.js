@@ -1,0 +1,1 @@
+import{t}from"./bill-DcB1Uyhl.js";export{t as default};

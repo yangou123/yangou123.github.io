@@ -1,1 +1,0 @@
-import{t}from"./detail-YYjZksPC.js";export{t as default};

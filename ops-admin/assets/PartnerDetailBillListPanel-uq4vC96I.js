@@ -1,0 +1,1 @@
+import{r as a}from"./detail-C3rbTQmM.js";export{a as default};

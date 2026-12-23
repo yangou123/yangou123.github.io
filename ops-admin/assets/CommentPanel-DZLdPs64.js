@@ -1,1 +1,0 @@
-import{t}from"./detail-CzBLT3tK.js";export{t as default};

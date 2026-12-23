@@ -1,0 +1,1 @@
+import{n as t}from"./detail-k7ebyimx.js";export{t as default};

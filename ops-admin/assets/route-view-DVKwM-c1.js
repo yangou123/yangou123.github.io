@@ -1,0 +1,1 @@
+import{J as e,U as a,h as t,t as s,w as r}from"./objectSpread2-D3dzNjY1.js";var o=r(s(s({},{name:"RouteView"}),{},{__name:"index",setup:s=>(s,r)=>{const o=e("RouterView");return a(),t(o)}}));export{o as default};

@@ -1,1 +1,0 @@
-import{n as a}from"./detail-gDctq8Yr.js";export{a as default};
