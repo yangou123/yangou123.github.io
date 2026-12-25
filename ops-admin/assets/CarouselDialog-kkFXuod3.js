@@ -1,0 +1,1 @@
+import{t}from"./list-DGDnmdFq.js";export{t as default};

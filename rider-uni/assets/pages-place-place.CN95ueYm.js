@@ -1,1 +1,0 @@
-import{d as s,o as a,b as e,p as r,e as n,i as o}from"./index-eg1rwj66.js";const t=s({__name:"index",setup:s=>(a(()=>{r({url:"/pages/order/index"})}),(s,a)=>{const r=o;return n(),e(r,{class:"page"})})});export{t as default};

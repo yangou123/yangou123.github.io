@@ -1,1 +1,0 @@
-import{t}from"./detail-CZMhruM3.js";export{t as default};

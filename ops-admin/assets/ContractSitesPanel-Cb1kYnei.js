@@ -1,0 +1,1 @@
+import{r as a}from"./detail-ISPExXKN.js";export{a as default};

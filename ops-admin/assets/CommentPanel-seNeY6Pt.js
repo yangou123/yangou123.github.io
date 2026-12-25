@@ -1,1 +1,0 @@
-import{t}from"./detail-CkQtkpdC.js";export{t as default};
