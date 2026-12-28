@@ -1,0 +1,1 @@
+import{t}from"./detail-DJ1e_JpR.js";export{t as default};

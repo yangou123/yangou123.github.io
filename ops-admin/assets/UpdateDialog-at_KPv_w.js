@@ -1,1 +1,0 @@
-import{t as o}from"./config-BJOX5guB.js";export{o as default};

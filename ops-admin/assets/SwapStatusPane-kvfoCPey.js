@@ -1,1 +1,0 @@
-import{t}from"./detail-B8moMR6F.js";export{t as default};
