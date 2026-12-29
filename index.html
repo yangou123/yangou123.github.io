@@ -24,10 +24,98 @@
         -webkit-font-smoothing: antialiased;
       }
       .wrap { max-width: 960px; margin: 0 auto; padding: 64px 24px 80px; }
-      header { margin-bottom: 40px; }
+      .head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 40px;
+      }
+      .head-main { min-width: 0; }
       .eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--accent); font-weight: 600; margin: 0 0 12px; }
       h1 { font-size: 30px; line-height: 1.3; margin: 0 0 12px; font-weight: 650; }
       .lead { font-size: 15px; line-height: 1.8; color: var(--muted); margin: 0; max-width: 660px; }
+
+      /* 版本号下拉选择 */
+      .version-picker { position: relative; flex: none; padding-top: 2px; }
+      .version-label {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 500;
+        margin: 0 0 6px 2px;
+        letter-spacing: .02em;
+      }
+      .version-trigger {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-width: 178px;
+        height: 40px;
+        padding: 0 12px 0 14px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 560;
+        cursor: pointer;
+        transition: border-color .16s ease, box-shadow .16s ease;
+      }
+      .version-trigger:hover { border-color: #b9cdf7; }
+      .version-trigger:focus-visible,
+      .version-picker.open .version-trigger {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(0, 82, 255, .12);
+      }
+      .version-trigger svg { flex: none; width: 14px; height: 14px; color: var(--muted); transition: transform .16s ease; }
+      .version-picker.open .version-trigger svg { transform: rotate(180deg); }
+      .version-menu {
+        position: absolute;
+        z-index: 20;
+        top: calc(100% + 8px);
+        right: 0;
+        min-width: 100%;
+        margin: 0;
+        padding: 6px;
+        list-style: none;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(28, 46, 82, .12);
+      }
+      .version-menu[hidden] { display: none; }
+      .version-option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 9px 10px;
+        border-radius: 8px;
+        font-size: 14px;
+        color: var(--ink);
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background .12s ease;
+      }
+      .version-option:hover { background: #f2f6ff; }
+      .version-option.is-selected { color: var(--accent); font-weight: 600; }
+      .version-option .check { width: 14px; height: 14px; opacity: 0; }
+      .version-option.is-selected .check { opacity: 1; }
+      .version-option.is-disabled { color: #a3acb8; cursor: default; }
+      .version-option.is-disabled:hover { background: transparent; }
+      .version-dot {
+        margin-left: auto;
+        font-size: 11px;
+        color: var(--muted);
+        background: #eef1f6;
+        border-radius: 4px;
+        padding: 1px 6px;
+      }
+
       .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
       .card {
         display: flex; flex-direction: column;
@@ -39,22 +127,71 @@
       .tag { font-size: 12px; color: var(--muted); margin: 0 0 14px; font-variant-numeric: tabular-nums; }
       .card h2 { font-size: 18px; margin: 0 0 10px; font-weight: 620; }
       .card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); margin: 0 0 24px; flex: 1; }
+      .foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
       .go { font-size: 14px; font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: 7px; }
       .go span { transition: transform .16s ease; }
       .card:hover .go span { transform: translateX(4px); }
+      .updated {
+        font-size: 12px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
       .badge { display: inline-block; font-size: 11px; color: #0a6c3d; background: #e7f5ed; border-radius: 4px; padding: 2px 7px; margin-left: 8px; vertical-align: 2px; font-weight: 600; }
       footer { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); line-height: 1.9; }
       code { background: #eef1f6; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
       .legacy { margin-top: 14px; }
       .legacy a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+
+      @media (max-width: 640px) {
+        .wrap { padding: 44px 18px 60px; }
+        .head { flex-direction: column; gap: 20px; }
+        .version-picker { width: 100%; }
+        .version-trigger { width: 100%; }
+        .version-menu { left: 0; right: auto; width: 100%; }
+      }
     </style>
   </head>
   <body>
     <div class="wrap">
-      <header>
-        <p class="eyebrow">WKD / PROTOTYPE</p>
-        <h1>威可迪 · 原型入口</h1>
-        <p class="lead">四条产品线的统一入口。三个移动端为 uni-app 工程编译出的 H5 预览效果（含小程序顶栏模拟），数据为本地 Mock，不依赖后端；链接长期有效，重新发布后地址不变。</p>
+      <header class="head">
+        <div class="head-main">
+          <p class="eyebrow">WKD / PROTOTYPE</p>
+          <h1>威可迪 · 原型入口</h1>
+          <p class="lead">四条产品线的统一入口。三个移动端为 uni-app 工程编译出的 H5 预览效果（含小程序顶栏模拟），数据为本地 Mock，不依赖后端；链接长期有效，重新发布后地址不变。</p>
+        </div>
+
+        <div class="version-picker" id="versionPicker">
+          <span class="version-label" id="versionLabel">版本号</span>
+          <button
+            class="version-trigger"
+            type="button"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-labelledby="versionLabel versionValue"
+            id="versionTrigger"
+          >
+            <span id="versionValue">车电一体 V1.0</span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <ul class="version-menu" id="versionMenu" role="listbox" aria-labelledby="versionLabel" hidden>
+            <li class="version-option is-selected" role="option" aria-selected="true" data-version="车电一体 V1.0" tabindex="-1">
+              <span>车电一体 V1.0</span>
+              <svg class="check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </li>
+            <!-- 后续新增版本在此追加 li.version-option 即可 -->
+          </ul>
+        </div>
       </header>
 
       <div class="grid">
@@ -62,28 +199,40 @@
           <p class="tag">01 / 运营后台 · Web</p>
           <h2>威可迪运营后台</h2>
           <p>运营侧管理后台原型（Vue 3 + Vite），含工单、审批、账单、优惠券、资产等模块与组件橱窗。</p>
-          <div class="go">打开原型 <span>&rarr;</span></div>
+          <div class="foot">
+            <div class="go">打开原型 <span>&rarr;</span></div>
+            <span class="updated">最后更新 2026-12-29 15:34</span>
+          </div>
         </a>
 
         <a class="card" href="./ops-uni/" data-path="./ops-uni/">
           <p class="tag">02 / 运营端小程序 · uni-app</p>
           <h2>运营端小程序<span class="badge">当前工程</span></h2>
           <p>uni-app 版运营端，38 个页面，含工单、合同、审批、用户查询、回收、点位商等模块。此处为 H5 预览，非小程序上架。</p>
-          <div class="go">打开原型 <span>&rarr;</span></div>
+          <div class="foot">
+            <div class="go">打开原型 <span>&rarr;</span></div>
+            <span class="updated">最后更新 2026-12-23 19:34</span>
+          </div>
         </a>
 
         <a class="card" href="./partner-uni/" data-path="./partner-uni/">
           <p class="tag">03 / 点位商小程序 · uni-app</p>
           <h2>点位商小程序<span class="badge">当前工程</span></h2>
           <p>uni-app 版点位商端，19 个页面，含工作台、账单、合同、发票、钱包、审批等模块。此处为 H5 预览，非小程序上架。</p>
-          <div class="go">打开原型 <span>&rarr;</span></div>
+          <div class="foot">
+            <div class="go">打开原型 <span>&rarr;</span></div>
+            <span class="updated">最后更新 2026-12-23 19:34</span>
+          </div>
         </a>
 
         <a class="card" href="./rider-uni/" data-path="./rider-uni/">
           <p class="tag">04 / 骑手端小程序 · uni-app</p>
           <h2>骑手端小程序<span class="badge">车电一体</span></h2>
           <p>uni-app 版骑手端，16 个页面，含租车下单、以租代购方案、租车订单、支付/退款、换电订单等模块。此处为 H5 预览，非小程序上架。</p>
-          <div class="go">打开原型 <span>&rarr;</span></div>
+          <div class="foot">
+            <div class="go">打开原型 <span>&rarr;</span></div>
+            <span class="updated">最后更新 2026-12-29 15:37</span>
+          </div>
         </a>
       </div>
 
@@ -101,6 +250,51 @@
           a.href = a.getAttribute('data-path') + q;
         });
       }
+
+      // 版本号下拉：仅切换选中样式，暂不做内容跳转
+      (function () {
+        var picker = document.getElementById('versionPicker');
+        var trigger = document.getElementById('versionTrigger');
+        var menu = document.getElementById('versionMenu');
+        var valueEl = document.getElementById('versionValue');
+
+        function setOpen(open) {
+          picker.classList.toggle('open', open);
+          trigger.setAttribute('aria-expanded', String(open));
+          menu.hidden = !open;
+        }
+
+        function close() { setOpen(false); }
+
+        trigger.addEventListener('click', function () {
+          setOpen(menu.hidden);
+        });
+
+        menu.addEventListener('click', function (e) {
+          var option = e.target.closest('.version-option');
+          if (!option || option.classList.contains('is-disabled')) return;
+          var version = option.getAttribute('data-version');
+          valueEl.textContent = version;
+          menu.querySelectorAll('.version-option').forEach(function (el) {
+            var selected = el === option;
+            el.classList.toggle('is-selected', selected);
+            el.setAttribute('aria-selected', String(selected));
+          });
+          close();
+          // TODO: 后续按 version 区分不同版本的内容与跳转
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!picker.contains(e.target)) close();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !menu.hidden) {
+            close();
+            trigger.focus();
+          }
+        });
+      })();
     </script>
   </body>
 </html>
