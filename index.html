@@ -115,6 +115,17 @@
         border-radius: 4px;
         padding: 1px 6px;
       }
+      .version-hint {
+        margin: 10px 0 0;
+        padding: 7px 11px;
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: #a35600;
+        background: #fff6e8;
+        border: 1px solid #ffe2b8;
+        border-radius: 8px;
+      }
+      .version-hint[hidden] { display: none; }
 
       .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
       .card {
@@ -165,6 +176,7 @@
           <p class="eyebrow">WKD / PROTOTYPE</p>
           <h1>威可迪 · 原型入口</h1>
           <p class="lead">四条产品线的统一入口。三个移动端为 uni-app 工程编译出的 H5 预览效果（含小程序顶栏模拟），数据为本地 Mock，不依赖后端；链接长期有效，重新发布后地址不变。</p>
+          <p class="version-hint" id="versionHint" hidden></p>
         </div>
 
         <div class="version-picker" id="versionPicker">
@@ -195,43 +207,43 @@
       </header>
 
       <div class="grid">
-        <a class="card" href="./ops-admin/" data-path="./ops-admin/">
+        <a class="card" href="./ops-admin/" data-path="./ops-admin/" data-app="ops-admin">
           <p class="tag">01 / 运营后台 · Web</p>
           <h2>威可迪运营后台</h2>
-          <p>运营侧管理后台原型（Vue 3 + Vite），含工单、审批、账单、优惠券、资产等模块与组件橱窗。</p>
+          <p class="desc">运营侧管理后台原型（Vue 3 + Vite），含工单、审批、账单、优惠券、资产等模块与组件橱窗。</p>
           <div class="foot">
             <div class="go">打开原型 <span>&rarr;</span></div>
-            <span class="updated">最后更新 2026-12-29 15:34</span>
+            <span class="updated">最后更新 2026-12-30 11:24</span>
           </div>
         </a>
 
-        <a class="card" href="./ops-uni/" data-path="./ops-uni/">
+        <a class="card" href="./ops-uni/" data-path="./ops-uni/" data-app="ops-uni">
           <p class="tag">02 / 运营端小程序 · uni-app</p>
           <h2>运营端小程序<span class="badge">当前工程</span></h2>
-          <p>uni-app 版运营端，38 个页面，含工单、合同、审批、用户查询、回收、点位商等模块。此处为 H5 预览，非小程序上架。</p>
+          <p class="desc">uni-app 版运营端，38 个页面，含工单、合同、审批、用户查询、回收、点位商等模块。此处为 H5 预览，非小程序上架。</p>
           <div class="foot">
             <div class="go">打开原型 <span>&rarr;</span></div>
-            <span class="updated">最后更新 2026-12-23 19:34</span>
+            <span class="updated">最后更新 2026-12-30 11:24</span>
           </div>
         </a>
 
-        <a class="card" href="./partner-uni/" data-path="./partner-uni/">
+        <a class="card" href="./partner-uni/" data-path="./partner-uni/" data-app="partner-uni">
           <p class="tag">03 / 点位商小程序 · uni-app</p>
           <h2>点位商小程序<span class="badge">当前工程</span></h2>
-          <p>uni-app 版点位商端，19 个页面，含工作台、账单、合同、发票、钱包、审批等模块。此处为 H5 预览，非小程序上架。</p>
+          <p class="desc">uni-app 版点位商端，19 个页面，含工作台、账单、合同、发票、钱包、审批等模块。此处为 H5 预览，非小程序上架。</p>
           <div class="foot">
             <div class="go">打开原型 <span>&rarr;</span></div>
-            <span class="updated">最后更新 2026-12-23 19:34</span>
+            <span class="updated">最后更新 2026-12-30 11:24</span>
           </div>
         </a>
 
-        <a class="card" href="./rider-uni/" data-path="./rider-uni/">
+        <a class="card" href="./rider-uni/" data-path="./rider-uni/" data-app="rider-uni">
           <p class="tag">04 / 骑手端小程序 · uni-app</p>
           <h2>骑手端小程序<span class="badge">车电一体</span></h2>
-          <p>uni-app 版骑手端，16 个页面，含租车下单、以租代购方案、租车订单、支付/退款、换电订单等模块。此处为 H5 预览，非小程序上架。</p>
+          <p class="desc">uni-app 版骑手端，16 个页面，含租车下单、以租代购方案、租车订单、支付/退款、换电订单等模块。此处为 H5 预览，非小程序上架。</p>
           <div class="foot">
             <div class="go">打开原型 <span>&rarr;</span></div>
-            <span class="updated">最后更新 2026-12-29 15:37</span>
+            <span class="updated">最后更新 2026-12-30 11:24</span>
           </div>
         </a>
       </div>
@@ -251,12 +263,27 @@
         });
       }
 
-      // 版本号下拉：仅切换选中样式，暂不做内容跳转
+      // 版本号下拉：读取 versions.json，按版本切换四端原型入口
       (function () {
         var picker = document.getElementById('versionPicker');
         var trigger = document.getElementById('versionTrigger');
         var menu = document.getElementById('versionMenu');
         var valueEl = document.getElementById('versionValue');
+        var hintEl = document.getElementById('versionHint');
+        var cards = document.querySelectorAll('.card[data-app]');
+        var manifest = null;
+
+        // 本地预览不保存历史版本，非最新版本在本地不可选
+        function isLocalPreview() {
+          var h = window.location.hostname;
+          return (
+            h === 'localhost' ||
+            h === '127.0.0.1' ||
+            /^192\.168\./.test(h) ||
+            /^10\./.test(h) ||
+            /^172\.(1[6-9]|2\d|3[01])\./.test(h)
+          );
+        }
 
         function setOpen(open) {
           picker.classList.toggle('open', open);
@@ -266,6 +293,121 @@
 
         function close() { setOpen(false); }
 
+        function clearMenu() {
+          while (menu.firstChild) menu.removeChild(menu.firstChild);
+        }
+
+        function createCheck() {
+          var ns = 'http://www.w3.org/2000/svg';
+          var svg = document.createElementNS(ns, 'svg');
+          svg.setAttribute('class', 'check');
+          svg.setAttribute('viewBox', '0 0 16 16');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('aria-hidden', 'true');
+          var path = document.createElementNS(ns, 'path');
+          path.setAttribute('d', 'M3.5 8.5l3 3 6-7');
+          path.setAttribute('stroke', 'currentColor');
+          path.setAttribute('stroke-width', '1.8');
+          path.setAttribute('stroke-linecap', 'round');
+          path.setAttribute('stroke-linejoin', 'round');
+          svg.appendChild(path);
+          return svg;
+        }
+
+        function versionById(id) {
+          if (!manifest) return null;
+          for (var i = 0; i < manifest.versions.length; i++) {
+            if (manifest.versions[i].id === id) return manifest.versions[i];
+          }
+          return null;
+        }
+
+        function isDisabledOption(version) {
+          return version.id !== manifest.latest && isLocalPreview();
+        }
+
+        function renderMenu() {
+          clearMenu();
+          manifest.versions.forEach(function (version) {
+            var li = document.createElement('li');
+            li.className = 'version-option';
+            li.setAttribute('role', 'option');
+            li.setAttribute('data-version', version.id);
+            li.setAttribute('tabindex', '-1');
+            li.setAttribute('aria-selected', 'false');
+
+            var label = document.createElement('span');
+            label.textContent = version.label || version.id;
+            li.appendChild(label);
+
+            var dot = document.createElement('span');
+            dot.className = 'version-dot';
+            if (isDisabledOption(version)) {
+              li.classList.add('is-disabled');
+              dot.textContent = '仅线上';
+            } else if (version.id === manifest.latest) {
+              dot.textContent = '最新';
+            } else {
+              dot.textContent = version.date || '';
+            }
+            if (dot.textContent) li.appendChild(dot);
+
+            li.appendChild(createCheck());
+            menu.appendChild(li);
+          });
+        }
+
+        function selectVersion(id) {
+          var version = versionById(id);
+          if (!version) return;
+
+          valueEl.textContent = version.label || version.id;
+
+          menu.querySelectorAll('.version-option').forEach(function (el) {
+            var selected = el.getAttribute('data-version') === id;
+            el.classList.toggle('is-selected', selected);
+            el.setAttribute('aria-selected', String(selected));
+          });
+
+          cards.forEach(function (card) {
+            var app = card.getAttribute('data-app');
+            var info = version.apps && version.apps[app];
+            if (!info || !info.path) return;
+            // 本地预览只保留最新版产物在 _sites 根目录，历史版本仅在线上归档
+            var path = info.path;
+            if (isLocalPreview() && version.id === manifest.latest) {
+              path = './' + app + '/';
+            }
+            card.setAttribute('data-path', path);
+            card.href = path + q;
+            var updated = card.querySelector('.updated');
+            if (updated && info.updated) updated.textContent = '最后更新 ' + info.updated;
+            var desc = card.querySelector('.desc');
+            if (desc && info.desc) desc.textContent = info.desc;
+          });
+
+          if (hintEl) {
+            var latestVersion = versionById(manifest.latest);
+            if (version.id !== manifest.latest) {
+              hintEl.textContent =
+                '正在查看历史版本 · ' + (version.label || version.id) +
+                '（最新为 ' + ((latestVersion && latestVersion.label) || manifest.latest) + '）';
+              hintEl.hidden = false;
+            } else {
+              hintEl.hidden = true;
+              hintEl.textContent = '';
+            }
+          }
+
+          if (window.history && history.replaceState) {
+            try {
+              history.replaceState(null, '', '#' + version.id);
+            } catch (e) {
+              /* ignore */
+            }
+          }
+        }
+
         trigger.addEventListener('click', function () {
           setOpen(menu.hidden);
         });
@@ -273,15 +415,8 @@
         menu.addEventListener('click', function (e) {
           var option = e.target.closest('.version-option');
           if (!option || option.classList.contains('is-disabled')) return;
-          var version = option.getAttribute('data-version');
-          valueEl.textContent = version;
-          menu.querySelectorAll('.version-option').forEach(function (el) {
-            var selected = el === option;
-            el.classList.toggle('is-selected', selected);
-            el.setAttribute('aria-selected', String(selected));
-          });
+          selectVersion(option.getAttribute('data-version'));
           close();
-          // TODO: 后续按 version 区分不同版本的内容与跳转
         });
 
         document.addEventListener('click', function (e) {
@@ -294,6 +429,27 @@
             trigger.focus();
           }
         });
+
+        fetch('versions.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (!data || !Array.isArray(data.versions) || !data.versions.length) return;
+            manifest = data;
+            if (manifest.latest && !versionById(manifest.latest)) {
+              manifest.latest = manifest.versions[0].id;
+            }
+            renderMenu();
+            var hashId = (window.location.hash || '').replace(/^#/, '');
+            var target = versionById(hashId);
+            if (!target || isDisabledOption(target)) target = versionById(manifest.latest);
+            if (target) selectVersion(target.id);
+          })
+          .catch(function () {
+            /* 读取失败时保留静态内容兜底 */
+          });
       })();
     </script>
   </body>

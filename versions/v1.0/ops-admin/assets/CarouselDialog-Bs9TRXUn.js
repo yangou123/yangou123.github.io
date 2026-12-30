@@ -1,0 +1,1 @@
+import{t}from"./list-DsSM8iaD.js";export{t as default};

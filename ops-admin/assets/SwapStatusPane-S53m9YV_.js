@@ -1,1 +1,0 @@
-import{t}from"./detail-uKYrmVL4.js";export{t as default};

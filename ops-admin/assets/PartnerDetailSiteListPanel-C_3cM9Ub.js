@@ -1,0 +1,1 @@
+import{t}from"./detail-CpxkJj5K.js";export{t as default};

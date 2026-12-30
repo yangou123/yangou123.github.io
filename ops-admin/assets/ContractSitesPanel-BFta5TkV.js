@@ -1,1 +1,0 @@
-import{r as a}from"./detail-CTTSjGgt.js";export{a as default};

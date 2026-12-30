@@ -1,0 +1,1 @@
+import{t}from"./detail-D-t0b-np.js";export{t as default};

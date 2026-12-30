@@ -1,0 +1,1 @@
+import{t}from"./bill-DEubPIMc.js";export{t as default};

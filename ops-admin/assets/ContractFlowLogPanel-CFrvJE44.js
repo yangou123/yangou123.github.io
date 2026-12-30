@@ -1,0 +1,1 @@
+import{i as a}from"./detail-ByHBRRB3.js";export{a as default};

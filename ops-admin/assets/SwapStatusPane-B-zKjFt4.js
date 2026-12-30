@@ -1,0 +1,1 @@
+import{t}from"./detail-COEM6kRJ.js";export{t as default};
