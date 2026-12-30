@@ -9,19 +9,19 @@
       "apps": {
         "ops-admin": {
           "path": "versions/v1.0/ops-admin/",
-          "updated": "2026-12-30 11:52"
+          "updated": "2026-12-30 11:24"
         },
         "ops-uni": {
           "path": "versions/v1.0/ops-uni/",
-          "updated": "2026-12-30 11:52"
+          "updated": "2026-12-30 11:24"
         },
         "partner-uni": {
           "path": "versions/v1.0/partner-uni/",
-          "updated": "2026-12-30 11:52"
+          "updated": "2026-12-30 11:24"
         },
         "rider-uni": {
           "path": "versions/v1.0/rider-uni/",
-          "updated": "2026-12-30 11:52"
+          "updated": "2026-12-30 11:23"
         }
       }
     }
