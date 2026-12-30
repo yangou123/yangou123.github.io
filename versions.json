@@ -3,25 +3,25 @@
   "versions": [
     {
       "id": "v1.0",
-      "label": "车电一体 V1.0",
+      "label": "运营管理平台 V6.0",
       "date": "2026-12-30",
       "summary": "车电一体首版：运营后台、运营端、点位商端、骑手端",
       "apps": {
         "ops-admin": {
           "path": "versions/v1.0/ops-admin/",
-          "updated": "2026-12-30 11:35"
+          "updated": "2026-12-30 11:52"
         },
         "ops-uni": {
           "path": "versions/v1.0/ops-uni/",
-          "updated": "2026-12-30 11:35"
+          "updated": "2026-12-30 11:52"
         },
         "partner-uni": {
           "path": "versions/v1.0/partner-uni/",
-          "updated": "2026-12-30 11:35"
+          "updated": "2026-12-30 11:52"
         },
         "rider-uni": {
           "path": "versions/v1.0/rider-uni/",
-          "updated": "2026-12-30 11:35"
+          "updated": "2026-12-30 11:52"
         }
       }
     }
